@@ -1,0 +1,13 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script>
+<title>Contact - Still Moving</title></head><body>
+<header class="nav"><strong class="logo">STILL MOVING</strong><nav><a class="pbtn" href="produits.html">Produits</a></nav></header>
+<main><h2>Contactez-nous</h2><div id="links">Chargement...</div></main>
+<script>
+(async()=>{
+  const {data,error}=await db.from("settings").select("*").eq("id",1).single();
+  if(error){$("links").textContent="Impossible de charger les contacts.";return}
+  let n=(data.whatsapp||"").replace(/\D/g,""); if(n.startsWith("0"))n="212"+n.slice(1);
+  const L=[["WhatsApp",n&&"https://wa.me/"+n],["TikTok",data.tiktok],["Instagram",data.instagram]].filter(([,u])=>u&&u.startsWith("https://"));
+  $("links").innerHTML=L.map(([t,u])=>`<p><a class="cta" style="border:2px solid #000;display:inline-block;margin-bottom:8px" href="${esc(u)}" target="_blank" rel="noopener">${t}</a></p>`).join("")||"Bientôt disponible.";
+})();
+</script></body></html>
